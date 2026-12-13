@@ -23,6 +23,11 @@
     margin: 0;
   }
 
+  html.custom-cursor,
+  html.custom-cursor * {
+    cursor: none !important;
+  }
+
   ::selection {
     background: rgba(56, 189, 248, 0.3);
     color: #fff;
@@ -40,6 +45,13 @@
 
   .glass {
     @apply bg-surface/60 backdrop-blur-md border border-border;
+    box-shadow:
+      0 18px 45px -20px rgba(2, 10, 20, 0.85),
+      inset 0 1px 0 0 rgba(232, 244, 252, 0.07);
+  }
+
+  .depth-layer {
+    transform: translateZ(18px);
   }
 }
 
@@ -181,5 +193,58 @@
 }
 
 .animate-fade-up {
-  animation: fade-up 0.6s ease-out forwards;
+  animation: fade-up 0.6s ease-out both;
+}
+
+@keyframes float-3d {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 12px);
+  }
+}
+
+.animate-float-3d {
+  animation: float-3d 5s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+.reveal-3d {
+  opacity: 0;
+  transform: perspective(1000px) translate3d(0, 28px, -24px) rotateX(6deg);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-3d-visible {
+  opacity: 1;
+  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-3d,
+  .animate-spin-slow {
+    animation: none;
+  }
+  .reveal-3d {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

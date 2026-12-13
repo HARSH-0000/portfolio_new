@@ -1,10 +1,12 @@
 import { portfolio } from "../data/portfolio"
+import { ScrollReveal } from "./ScrollReveal"
 
 export function Contact() {
   const { contact } = portfolio
 
   return (
     <section id="contact" className="section-padding border-t border-border">
+      <ScrollReveal>
       <p className="font-mono text-accent text-sm mb-4">// let's build something</p>
       <h2 className="text-3xl md:text-4xl font-bold mb-8 max-w-2xl">{contact.heading}</h2>
 
@@ -52,6 +54,7 @@ export function Contact() {
           </a>
         ))}
       </div>
+      </ScrollReveal>
     </section>
   )
 }

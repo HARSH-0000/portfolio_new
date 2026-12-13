@@ -27,7 +27,7 @@ export function Hero() {
           <div className="flex flex-wrap gap-3 mb-8">
             <a
               href={hero.cta.projects}
-              className="px-5 py-2.5 bg-accent text-bg font-medium text-sm rounded hover:bg-accent/90 transition-colors"
+              className="px-5 py-2.5 bg-accent text-bg font-medium text-sm rounded hover:bg-accent/90 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-6px_rgba(56,189,248,0.6)] transition-all"
             >
               View Projects
             </a>
@@ -35,13 +35,13 @@ export function Hero() {
               href={hero.cta.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 border border-border text-text font-medium text-sm rounded hover:border-accent/50 transition-colors"
+              className="px-5 py-2.5 border border-border text-text font-medium text-sm rounded hover:border-accent/50 hover:-translate-y-0.5 transition-all"
             >
               Résumé
             </a>
             <a
               href={`mailto:${hero.cta.contact}`}
-              className="px-5 py-2.5 border border-border text-text font-medium text-sm rounded hover:border-accent/50 transition-colors"
+              className="px-5 py-2.5 border border-border text-text font-medium text-sm rounded hover:border-accent/50 hover:-translate-y-0.5 transition-all"
             >
               Get in touch
             </a>
@@ -49,11 +49,14 @@ export function Hero() {
 
           <div className="flex flex-wrap gap-4 text-sm text-muted font-mono">
             <span>{hero.location}</span>
-            <a href={`tel:${hero.phone.replace(/\s/g, "")}`} className="hover:text-accent transition-colors">
-              {hero.phone}
+            <a href={hero.github} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
+              GitHub
             </a>
             <a href={hero.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
               LinkedIn
+            </a>
+            <a href={hero.leetcode} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
+              LeetCode (207)
             </a>
           </div>
         </div>
